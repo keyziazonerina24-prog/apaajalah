@@ -1,0 +1,38 @@
+import java.util.Scanner;
+
+public class ObjectMahasiswa {
+    static Mahasiswa arrMhs[];
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Isikan Banyak Data :");
+        int n = sc.nextInt();
+
+        arrMhs = new Mahasiswa[n];
+        for(int i=0;i<arrMhs.length;i++){
+            System.out.print("NIM :");
+            int nim =sc.nextInt();
+            System.out.print("NAMA :");
+            String nama = sc.next();
+            arrMhs[i] = new Mahasiswa(nim, nama);
+        }
+        infoData();
+        for(int i=0;i<arrMhs.length - 1;i++){
+            for(int j=0;j<arrMhs.length- i- 1;j++){
+                if(arrMhs[j].getNim() > arrMhs[j+1].getNim()){
+                    Mahasiswa temp = arrMhs[j];
+                    arrMhs[j] = arrMhs[j+1];
+                    arrMhs[j+1] = temp;
+                }
+            }
+        }
+        System.out.println("Setelah Di Sortir");
+        infoData();
+    }
+    static void infoData(){
+        for(int i=0;i<arrMhs.length;i++){
+            System.out.println(arrMhs[i].getNim()
+            + "," + arrMhs[i].getNama());
+            
+        }
+    }
+}
